@@ -56,12 +56,31 @@ export default function DashboardPage() {
   }, []);
 
   const updateTaskStatus = async (taskId: string, status: string) => {
-    await fetch(`/api/tasks/${taskId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    });
-    fetchTasks();
+    // Optimistic Update
+    const previousTasks = [...tasks];
+    setTasks((prev) =>
+      prev.map((t) => (t.id === taskId ? { ...t, status } : t))
+    );
+
+    try {
+      const res = await fetch(`/api/tasks/${taskId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to update status");
+      }
+      
+      // Refresh to sync with server
+      fetchTasks();
+    } catch (error) {
+      console.error("Error updating task status:", error);
+      // Rollback on error
+      setTasks(previousTasks);
+      alert("Failed to update task status. Please try again.");
+    }
   };
 
   return (
