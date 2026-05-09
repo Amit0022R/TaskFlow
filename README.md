@@ -79,4 +79,4 @@ prisma/                   # Database schema and configuration
 ```
 
 ---
-Built with ❤️ by [TaskFlow Team]
+Built by AMiT
