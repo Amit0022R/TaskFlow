@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskFlow 🚀
 
-## Getting Started
+TaskFlow is a modern, minimal, and premium Project Management Dashboard built with **Next.js 15+**, **TypeScript**, and **Tailwind CSS**. It features Role-Based Access Control (RBAC) and a clean component-based architecture.
 
-First, run the development server:
+## ✨ Features
 
+- **Project Management**: Create and track multiple projects with ease.
+- **Task Tracking**: Manage tasks within projects with status updates (Todo, In Progress, Done).
+- **Role-Based Access Control (RBAC)**:
+  - **ADMIN**: Can create projects, create tasks, and update task statuses.
+  - **MEMBER**: Read-only access to view projects and tasks.
+- **Seamless Auth**: Integrated with **Clerk** for secure user management and authentication.
+- **Auto-Sync**: Automatically syncs Clerk users to the database on first login.
+- **Modern UI**: Sleek dark-mode aesthetic with premium typography and responsive design.
+
+## 🛠 Tech Stack
+
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Auth**: [Clerk](https://clerk.com/)
+- **Database**: [PostgreSQL](https://www.postgresql.org/) (via Supabase)
+- **ORM**: [Prisma](https://www.prisma.io/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd taskflow
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Setup Environment Variables
+Create a `.env` file in the root directory and add the following:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+# Clerk Auth
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_pub_key
+CLERK_SECRET_KEY=your_secret_key
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/
 
-## Learn More
+# Database
+DATABASE_URL="postgresql://user:password@host:port/dbname?sslmode=require"
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Setup Prisma
+```bash
+npx prisma generate
+npx prisma db push
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 5. Run the development server
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) to see the application.
 
-## Deploy on Vercel
+## 🔑 Role Logic
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **First Registered User**: Automatically becomes an `ADMIN`.
+- **Subsequent Users**: Automatically become `MEMBER` with read-only access.
+- **Backend Enforcement**: All mutation APIs (POST/PATCH) have server-side checks to prevent unauthorized actions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📂 Project Structure
+
+```
+components/dashboard/     # Reusable UI components
+app/api/                  # Backend API routes (RBAC protected)
+app/dashboard/            # Main application dashboard
+app/page.tsx              # Modern landing page
+prisma/                   # Database schema and configuration
+```
+
+---
+Built with ❤️ by [TaskFlow Team]
