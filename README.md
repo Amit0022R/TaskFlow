@@ -1,82 +1,188 @@
 # TaskFlow 🚀
 
-TaskFlow is a modern, minimal, and premium Project Management Dashboard built with **Next.js 15+**, **TypeScript**, and **Tailwind CSS**. It features Role-Based Access Control (RBAC) and a clean component-based architecture.
+TaskFlow is a modern, minimal, and production-ready Project Management Dashboard built with **Next.js 15+**, **TypeScript**, and **Tailwind CSS**.
+It features secure authentication, role-based access control (RBAC), task tracking, and a clean component-based architecture.
 
-## ✨ Features
+---
 
-- **Project Management**: Create and track multiple projects with ease.
-- **Task Tracking**: Manage tasks within projects with status updates (Todo, In Progress, Done).
-- **Role-Based Access Control (RBAC)**:
-  - **ADMIN**: Can create projects, create tasks, and update task statuses.
-  - **MEMBER**: Read-only access to view projects and tasks.
-- **Seamless Auth**: Integrated with **Clerk** for secure user management and authentication.
-- **Auto-Sync**: Automatically syncs Clerk users to the database on first login.
-- **Modern UI**: Sleek dark-mode aesthetic with premium typography and responsive design.
+# 🌐 Live Deployments
 
-## 🛠 Tech Stack
+* **Vercel (Recommended)**
+  https://task-flow-mu-pied.vercel.app
 
-- **Framework**: [Next.js](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Auth**: [Clerk](https://clerk.com/)
-- **Database**: [PostgreSQL](https://www.postgresql.org/) (via Supabase)
-- **ORM**: [Prisma](https://www.prisma.io/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+* **Railway**
+  https://taskflow-production-589d.up.railway.app/
 
-## 🚀 Getting Started
+---
 
-### 1. Clone the repository
+# ✨ Features
+
+## 🔐 Authentication
+
+* Secure authentication using Clerk
+* Sign Up / Sign In flow
+* Protected dashboard routes
+
+## 📁 Project Management
+
+* Create and manage multiple projects
+* Organized project-based workflow
+
+## ✅ Task Tracking
+
+* Create tasks inside projects
+* Update task status:
+
+  * TODO
+  * IN_PROGRESS
+  * DONE
+
+## 🛡 Role-Based Access Control (RBAC)
+
+### ADMIN
+
+* Create projects
+* Create tasks
+* Update task statuses
+
+### MEMBER
+
+* View projects
+* View tasks
+* Read-only access
+
+## 🔄 Automatic User Sync
+
+* Clerk users automatically sync with PostgreSQL database on first login
+
+## 🎨 Modern UI
+
+* Minimal dark SaaS-style dashboard
+* Responsive layout
+* Clean typography and reusable components
+
+---
+
+# 🛠 Tech Stack
+
+| Technology   | Usage                   |
+| ------------ | ----------------------- |
+| Next.js 15+  | Frontend Framework      |
+| TypeScript   | Type Safety             |
+| Tailwind CSS | Styling                 |
+| Clerk        | Authentication          |
+| Prisma       | ORM                     |
+| PostgreSQL   | Database                |
+| Supabase     | Database Hosting        |
+| Railway      | Deployment              |
+| Vercel       | Production Demo Hosting |
+
+---
+
+# 🚀 Getting Started
+
+## 1. Clone Repository
+
 ```bash
-git clone <your-repo-url>
+git clone <your-repository-url>
 cd taskflow
 ```
 
-### 2. Install dependencies
+---
+
+## 2. Install Dependencies
+
 ```bash
 npm install
 ```
 
-### 3. Setup Environment Variables
-Create a `.env` file in the root directory and add the following:
+---
+
+## 3. Setup Environment Variables
+
+Create a `.env` file in the root directory:
 
 ```env
-# Clerk Auth
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_pub_key
+# Clerk Authentication
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key
 CLERK_SECRET_KEY=your_secret_key
+
 NEXT_PUBLIC_CLERK_SIGN_IN_URL=/
 NEXT_PUBLIC_CLERK_SIGN_UP_URL=/
 
 # Database
-DATABASE_URL="postgresql://user:password@host:port/dbname?sslmode=require"
+DATABASE_URL=your_database_url
+DIRECT_URL=your_direct_database_url
 ```
 
-### 4. Setup Prisma
+---
+
+## 4. Setup Prisma
+
 ```bash
 npx prisma generate
 npx prisma db push
 ```
 
-### 5. Run the development server
+---
+
+## 5. Run Development Server
+
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the application.
+Open:
 
-## 🔑 Role Logic
-
-- **First Registered User**: Automatically becomes an `ADMIN`.
-- **Subsequent Users**: Automatically become `MEMBER` with read-only access.
-- **Backend Enforcement**: All mutation APIs (POST/PATCH) have server-side checks to prevent unauthorized actions.
-
-## 📂 Project Structure
-
-```
-components/dashboard/     # Reusable UI components
-app/api/                  # Backend API routes (RBAC protected)
-app/dashboard/            # Main application dashboard
-app/page.tsx              # Modern landing page
-prisma/                   # Database schema and configuration
+```text
+http://localhost:3000
 ```
 
 ---
-Built by AMiT
+
+# 🔑 Role Logic
+
+* First registered user automatically becomes `ADMIN`
+* All subsequent users become `MEMBER`
+* Backend APIs enforce RBAC protection
+* Unauthorized mutation requests are blocked server-side
+
+---
+
+# 📂 Project Structure
+
+```text
+app/
+ ├── api/                 # Backend API routes
+ ├── dashboard/           # Dashboard pages
+ ├── sign-in/             # Clerk sign-in
+ └── sign-up/             # Clerk sign-up
+
+components/
+ └── dashboard/           # Reusable dashboard components
+
+prisma/
+ ├── schema.prisma
+ └── migrations/
+
+src/
+ └── lib/
+      └── prisma.ts
+```
+
+---
+
+# 📌 Future Improvements
+
+* Team collaboration
+* Notifications
+* Due dates
+* Activity logs
+* Kanban board
+* File attachments
+
+---
+
+# 👨‍💻 Author
+
+Built by **Amit Kumar**
